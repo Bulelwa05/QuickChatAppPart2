@@ -4,6 +4,7 @@
 
 package com.mycompany.quickchatapp1;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 /**
  *
@@ -21,6 +22,10 @@ public class QuickChatApp1 {
         //The user is asked to input last name
         System.out.println("Please enter your last name");
         String lastName = scanner.nextLine();
+        
+        //The user is asked to input cell number
+        System.out.print("Please enter cell phone number with +27: ");
+        String phoneNumber = scanner.nextLine();
                 
         //The user is asked to input username
         System.out.print("Please enter username: ");
@@ -29,10 +34,6 @@ public class QuickChatApp1 {
         //The user is asked to input password
         System.out.print("Please enter password: ");
         String password = scanner.nextLine();
-
-        //The user is asked to input cell number
-        System.out.print("Please enter cell phone number with +27: ");
-        String phoneNumber = scanner.nextLine();
 
         // A registration object is created to ensure that the details entered are correct
         Registration reg = new Registration(username, password, phoneNumber);
@@ -44,20 +45,73 @@ public class QuickChatApp1 {
         if (reg.validateUsername().equals("Username successfully captured.") &&
             reg.validatePassword().equals("Password successfully captured.") &&
             reg.validatePhoneNumber().equals("Cell phone number successfully added.")) {
+            System.out.println("Registration successful.");
 
-            System.out.print("Please enter your username: ");
-            String loginUsername = scanner.nextLine();
+    // LOGIN INPUT (MUST BE HERE - OUTSIDE INNER BLOCK ISSUES)
+    System.out.print("Please enter your username: ");
+    String loginUsername = scanner.nextLine();
 
-            System.out.print("Please enter your password: ");
-            String loginPassword = scanner.nextLine();
+    System.out.print("Please enter your password: ");
+    String loginPassword = scanner.nextLine();
 
-            // Login object is created to check the login details and the login status
-            Login login = new Login(reg.getUsername(), reg.getPassword());
-            System.out.println(login.returnLoginStatus(loginUsername, loginPassword, firstName, lastName));
-        } else {
-            System.out.println("Registration failed. Please try again.");
+    // Login object
+    Login login = new Login(reg.getUsername(), reg.getPassword());
+
+    // Login message
+    String loginMessage = login.returnLoginStatus(
+            loginUsername, loginPassword, firstName, lastName);
+
+    System.out.println(loginMessage);
+
+    // ONLY CONTINUE IF LOGIN IS SUCCESSFUL
+    if (loginMessage.contains("great to see you again")) {
+
+        System.out.println("Welcome to QuickChat.");
+
+        // Ask how many messages user wants to send
+        System.out.println("How many messages would you like to send?");
+        int messageLimit = scanner.nextInt();
+        scanner.nextLine();
+
+        // ArrayList to store messages
+        ArrayList<Message> messages = new ArrayList<>();
+
+        // Loop for sending messages
+        for (int i = 0; i < messageLimit; i++) {
+            System.out.println("Enter recipient number:");
+            String recipient = scanner.nextLine();
+
+            System.out.println("Enter message:");
+            String msg = scanner.nextLine();
+
+            Message message = new Message(recipient, msg);
+            // Message options menu
+            System.out.println("Choose an option:");
+            System.out.println("1) Send Message");
+            System.out.println("2) Disregard Message");
+            System.out.println("3) Store Message");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+            System.out.println(message.sendMessage(choice));
+
+            // Only store if NOT discarded
+            if (choice != 2) {
+                messages.add(message);
+                System.out.println(message.printMessageDetails());
+            }
         }
-    }
 
+        // Total messages
+        System.out.println("Total messages processed: " + messages.size());
     }
+     } else {
+    System.out.println("Registration failed. Please try again.");
+            }
+}
+}
+
+    
+
+    
 

@@ -48,11 +48,11 @@ public class Registration {
         if (phoneNumber.startsWith("+27") && phoneNumber.length() <= 13) {
             return "Cell phone number successfully added.";
         } else {
-            return "Cell phone number incorrectly formatted or does not contain international code.";
+            return "Cell phone number incorrectly formatted or does not contain an international code.";
         }
     }
 
     //Getters are used so that the login class can use the username and the password and output them
     public String getUsername() { return username; }
     public String getPassword() { return password; }
-        }
+}
