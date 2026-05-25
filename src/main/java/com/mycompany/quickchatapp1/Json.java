@@ -14,10 +14,10 @@ import com.google.gson.GsonBuilder;
  * @author Student
  */
 public class Json {
-    //Stores messages into JSON file
+    //Stores messages into a JSON file
     public static void storeMessage(Message message){
 
-        //creates Gson object
+        //A Gson object is created
         Gson gson =
                 new GsonBuilder()
                 .setPrettyPrinting()
@@ -26,10 +26,10 @@ public class Json {
         try(FileWriter writer =
                 new FileWriter("Messages.json", true)){
 
-            //convert message object into JSON
+            //Convert message object into JSON
             gson.toJson(message, writer);
 
-            //new line after each message
+            //A new line is created after each message
             writer.write(System.lineSeparator());
 
             System.out.println(

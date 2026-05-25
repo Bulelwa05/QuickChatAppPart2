@@ -11,8 +11,7 @@ import java.util.Random;
  */
 public class Message {
 
- /// This class handles all message-related functionality
- //such as validation, message creation, hashing and storing counts.
+ //This class handles all message functionalities such as validation, message creation, hashing and storing the counts
     private String recipient;
     private String message;
     private String messageID;
@@ -21,7 +20,7 @@ public class Message {
     // This counter keeps track of how many messages are sent
     private static int totalMessages = 0;
 
-    // Constructor
+    //A constructor is created
     public Message(String recipient, String message) {
         this.recipient = recipient;
         this.message = message;
@@ -29,7 +28,7 @@ public class Message {
         this.messageID = generateMessageID();
     }
 
-    // This method checks that message ID is not more than 10 digits
+    //This method checks that message ID is not more than 10 digits
     public boolean checkMessageID() {
         return messageID.length() <= 10;
     }
@@ -39,14 +38,14 @@ public class Message {
         return recipient.startsWith("+") && recipient.length() <= 13;
     }
 
-    // This method generates a random 10-digit message ID
+    //This method generates a random 10-digit message ID
     private String generateMessageID() {
         Random rand = new Random();
         long number = (long)(Math.random() * 10000000000L);
         return String.valueOf(number);
     }
 
-    // This method creates the message hash
+    //This method creates the message hash
     public String createMessageHash() {
         String[] words = message.split(" ");
 
@@ -58,7 +57,7 @@ public class Message {
         return firstTwo + ":" + messageNumber + ":" + firstWord + lastWord;
     }
 
-    // This method handles sending logic
+    //This method handles sending messages
     public String sendMessage(int choice) {
 
         if (message.length() > 250) {
@@ -75,7 +74,7 @@ public class Message {
         }
     }
 
-    // This method returns message details
+    //This method returns message details
     public String printMessageDetails() {
         return "Message ID: " + messageID +
                "Message Hash: " + createMessageHash() +
@@ -83,12 +82,12 @@ public class Message {
                "Message: " + message;
     }
 
-    // This method returns total messages sent
+    //This method returns the total messages sent
     public int returnTotalMessages() {
         return totalMessages;
     }
 
-    // Getters
+    //Getters are created to return the messageID and the message
     public String getMessageID() {
         return messageID;
     }

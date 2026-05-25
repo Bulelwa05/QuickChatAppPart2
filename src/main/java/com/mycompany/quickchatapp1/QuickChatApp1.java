@@ -47,14 +47,14 @@ public class QuickChatApp1 {
             reg.validatePhoneNumber().equals("Cell phone number successfully added.")) {
             System.out.println("Registration successful.");
 
-    // LOGIN INPUT (MUST BE HERE - OUTSIDE INNER BLOCK ISSUES)
+    //This is login input
     System.out.print("Please enter your username: ");
     String loginUsername = scanner.nextLine();
 
     System.out.print("Please enter your password: ");
     String loginPassword = scanner.nextLine();
 
-    // Login object
+    //A login object
     Login login = new Login(reg.getUsername(), reg.getPassword());
 
     // Login message
@@ -63,20 +63,20 @@ public class QuickChatApp1 {
 
     System.out.println(loginMessage);
 
-    // ONLY CONTINUE IF LOGIN IS SUCCESSFUL
+    //The code continues if the login from the useer is successful
     if (loginMessage.contains("great to see you again")) {
 
         System.out.println("Welcome to QuickChat.");
 
-        // Ask how many messages user wants to send
+        //Asks how many messages user wants to send
         System.out.println("How many messages would you like to send?");
         int messageLimit = scanner.nextInt();
         scanner.nextLine();
 
-        // ArrayList to store messages
+        //ArrayList is created to store messages
         ArrayList<Message> messages = new ArrayList<>();
 
-        // Loop for sending messages
+        //A loop is created for sending messages/recipient
         for (int i = 0; i < messageLimit; i++) {
             System.out.println("Enter recipient number:");
             String recipient = scanner.nextLine();
@@ -85,7 +85,7 @@ public class QuickChatApp1 {
             String msg = scanner.nextLine();
 
             Message message = new Message(recipient, msg);
-            // Message options menu
+            //The Message option menu is created
             System.out.println("Choose an option:");
             System.out.println("1) Send Message");
             System.out.println("2) Disregard Message");
@@ -95,14 +95,14 @@ public class QuickChatApp1 {
             scanner.nextLine();
             System.out.println(message.sendMessage(choice));
 
-            // Only store if NOT discarded
+            //If statement is created to store if the message is not discarded
             if (choice != 2) {
                 messages.add(message);
                 System.out.println(message.printMessageDetails());
             }
         }
 
-        // Total messages
+        //Total messages
         System.out.println("Total messages processed: " + messages.size());
     }
      } else {
