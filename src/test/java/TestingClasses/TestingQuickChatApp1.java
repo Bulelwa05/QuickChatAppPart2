@@ -40,7 +40,7 @@ public class TestingQuickChatApp1 {
     //The incorrect password is tested
     @Test
     public void testIncorrectPassword() {
-        Registration reg = new Registration("kyle!!!!!!!", "Passw0rd!", "088966553");
+        Registration reg = new Registration("kyle!!!!!!!", "Password!", "088966553");
         assertEquals("Password is not correctly formatted; please ensure that the password contains at least eight characters, a capital letter, a number, and a special character.", reg.validatePassword());
     }
 
@@ -55,7 +55,7 @@ public class TestingQuickChatApp1 {
     @Test
     public void testIncorrectPhoneNumber() {
         Registration reg = new Registration("kyle!!!!!!!", "Passw0rd!", "08966553");
-        assertEquals("Cell phone number incorrectly formatted or does not contain international code.", reg.validatePhoneNumber());
+        assertEquals("Cell phone number incorrectly formatted or does not contain an international code.", reg.validatePhoneNumber());
     }
 
     // The login is tested
@@ -72,4 +72,7 @@ public class TestingQuickChatApp1 {
         assertEquals("Username or password incorrect, please try again.",
             login.returnLoginStatus("wrongUser", "wrongPass", "Kyle", "Smith"));
     }
-}
+    
+    }
+
+
